@@ -48,13 +48,6 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <section class="home-banner">
     <img src="/images/header.jpg" alt="学习贯彻习近平新时代中国特色社会主义思想主题教育" />
-    <div class="container banner-content">
-      <div class="welcome-box">
-        <span class="eyebrow">江西工业工程职业技术学院</span>
-        <h1>让党建工作更容易了解</h1>
-        <p>汇集工作要闻、理论学习、基层动态和工作展示，方便师生快速查找党建信息。</p>
-      </div>
-    </div>
   </section>
   <LoadingBox v-if="loading" />
   <template v-else>
