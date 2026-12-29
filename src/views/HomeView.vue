@@ -9,10 +9,12 @@ import type { News } from '@/types'
 const store = useStore()
 const loading = computed(() => store.state.news.loading)
 const all = computed(() => store.getters['news/allNews'] as News[])
+// 筛选置顶新闻，并限制最多显示 3 条
 const topNews = computed(() => all.value.filter((item) => item.top).slice(0, 3))
 const showcase = computed(() => all.value.filter((item) => item.showcase))
 const showcaseLoop = computed(() => [...showcase.value, ...showcase.value])
 
+// 首页栏目配置集中放在这里，入口和内容区都复用它
 const categories = [
   { name: '要闻', title: '工作要闻', desc: '学校党建工作重点新闻' },
   { name: '学习', title: '学习资料', desc: '理论学习资料与学习体会' },
@@ -20,6 +22,7 @@ const categories = [
   { name: '简报', title: '工作简报', desc: '党建工作简报与经验交流' },
 ]
 
+// 根据栏目配置生成首页的内容块，每个栏目取前 3 条新闻
 const blocks = computed(() =>
   categories.slice(0, 3).map(({ name, title }) => ({
     title,
@@ -34,6 +37,7 @@ let timer: number | undefined
 
 onMounted(() => {
   store.dispatch('news/fetchNews')
+  // 每隔 3.5 秒切换到下一条轮播新闻
   timer = window.setInterval(() => {
     if (topNews.value.length) current.value = (current.value + 1) % topNews.value.length
   }, 3500)

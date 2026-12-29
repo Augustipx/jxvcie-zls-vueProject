@@ -10,9 +10,12 @@ const router = useRouter()
 const store = useStore()
 const copied = ref('')
 
+// 从路由参数中取出文章 id
 const id = computed(() => Number(route.params.id))
+// 根据 id 从 Vuex 中取出对应文章
 const item = computed(() => store.getters['news/byId'](id.value) as News | undefined)
 const loading = computed(() => store.state.news.loading)
+// 正文用空行分段，每一段渲染成一个 p 标签
 const paragraphs = computed(() => item.value?.content.split('\n\n') || [])
 
 onMounted(() => store.dispatch('news/fetchNews'))

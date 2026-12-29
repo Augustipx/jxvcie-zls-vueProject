@@ -6,6 +6,7 @@ interface UserState {
 }
 
 function readUser(): User | null {
+  // 刷新页面后，从 localStorage 恢复上次登录的用户
   const saved = localStorage.getItem('party-user')
   return saved ? JSON.parse(saved) : null
 }
@@ -27,6 +28,7 @@ export default {
   },
   actions: {
     login({ commit }: { commit: (type: string, payload?: unknown) => void }, form: { username: string; password: string }) {
+      // 在本地用户数据中查找用户名和密码都匹配的账号
       const user = (users as User[]).find(
         (item) => item.username === form.username && item.password === form.password,
       )

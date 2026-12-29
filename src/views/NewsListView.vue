@@ -9,6 +9,7 @@ import type { News } from '@/types'
 const route = useRoute()
 const store = useStore()
 const keyword = ref(String(route.query.q || ''))
+// 路由参数中的分类名称，决定当前显示哪个栏目
 const category = computed(() => String(route.params.category || ''))
 const all = computed(() => store.getters['news/allNews'] as News[])
 const loading = computed(() => store.state.news.loading)
@@ -22,6 +23,7 @@ const tabs = [
 ]
 
 const title = computed(() => category.value || '党建动态')
+// 同时按分类和关键词筛选新闻列表
 const filtered = computed(() => {
   const key = keyword.value.trim().toLowerCase()
   return all.value.filter(
@@ -34,6 +36,7 @@ const filtered = computed(() => {
 watch(
   () => route.query.q,
   (q) => {
+    // 顶部搜索框跳转后，同步列表页的搜索关键词
     keyword.value = String(q || '')
   },
 )
