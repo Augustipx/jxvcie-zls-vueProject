@@ -1,0 +1,22 @@
+[
+  {
+    "username": "student",
+    "password": "123456",
+    "name": "张同学",
+    "role": "入党积极分子",
+    "branch": "软件学院学生党支部",
+    "joinDate": "2024-09-01",
+    "studyHours": 12,
+    "completedCount": 6
+  },
+  {
+    "username": "party",
+    "password": "123456",
+    "name": "李同学",
+    "role": "预备党员",
+    "branch": "经济管理学院学生党支部",
+    "joinDate": "2023-10-15",
+    "studyHours": 20,
+    "completedCount": 9
+  }
+]
