@@ -11,6 +11,7 @@ export interface News {
   views: number
   cover?: string
   top?: boolean
+  showcase?: boolean
 }
 
 export interface User {

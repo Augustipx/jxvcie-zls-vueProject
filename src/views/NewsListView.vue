@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useStore } from 'vuex'
 import NewsCard from '@/components/NewsCard.vue'
@@ -8,7 +8,7 @@ import type { News } from '@/types'
 
 const route = useRoute()
 const store = useStore()
-const keyword = ref('')
+const keyword = ref(String(route.query.q || ''))
 const category = computed(() => String(route.params.category || ''))
 const all = computed(() => store.getters['news/allNews'] as News[])
 const loading = computed(() => store.state.news.loading)
@@ -30,6 +30,13 @@ const filtered = computed(() => {
     return inCategory && inKeyword
   })
 })
+
+watch(
+  () => route.query.q,
+  (q) => {
+    keyword.value = String(q || '')
+  },
+)
 
 onMounted(() => store.dispatch('news/fetchNews'))
 </script>

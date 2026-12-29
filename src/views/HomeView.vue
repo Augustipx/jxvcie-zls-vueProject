@@ -12,7 +12,11 @@ const all = computed(() => store.getters['news/allNews'] as News[])
 const topNews = computed(() => all.value.filter((item) => item.top).slice(0, 3))
 const headlines = computed(() => all.value.filter((item) => item.category === '要闻').slice(0, 3))
 const study = computed(() => all.value.filter((item) => item.category === '学习').slice(0, 3))
-const grassroots = computed(() => all.value.filter((item) => item.category === '基层').slice(0, 3))
+const grassroots = computed(() =>
+  all.value.filter((item) => item.category === '基层' && !item.showcase).slice(0, 3),
+)
+const showcase = computed(() => all.value.filter((item) => item.showcase))
+const showcaseLoop = computed(() => [...showcase.value, ...showcase.value])
 
 const entries = [
   { name: '要闻', desc: '学校党建工作重点新闻' },
@@ -42,6 +46,9 @@ onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
+  <div class="topic-banner">
+    <img src="/images/header.jpg" alt="学习贯彻习近平新时代中国特色社会主义思想主题教育" />
+  </div>
   <LoadingBox v-if="loading" />
   <template v-else>
     <section v-if="hero" class="hero">
@@ -79,6 +86,26 @@ onUnmounted(() => clearInterval(timer))
       </div>
       <div class="grid">
         <NewsCard v-for="item in block.items" :key="item.id" :item="item" />
+      </div>
+    </section>
+
+    <section v-if="showcase.length" class="section">
+      <div class="section-title">
+        <h2>工作展示</h2>
+        <RouterLink to="/category/基层">更多 &gt;</RouterLink>
+      </div>
+      <div class="showcase-wrap">
+        <div class="showcase-track">
+          <RouterLink
+            v-for="(item, index) in showcaseLoop"
+            :key="`${item.id}-${index}`"
+            class="showcase-item"
+            :to="`/news/${item.id}`"
+          >
+            <img :src="item.cover" :alt="item.title" />
+            <span>{{ item.title }}</span>
+          </RouterLink>
+        </div>
       </div>
     </section>
   </template>
