@@ -24,11 +24,11 @@ const tabs = [
 const title = computed(() => category.value || '党建动态')
 const filtered = computed(() => {
   const key = keyword.value.trim().toLowerCase()
-  return all.value.filter((item) => {
-    const inCategory = !category.value || item.category === category.value
-    const inKeyword = !key || `${item.title}${item.summary}`.toLowerCase().includes(key)
-    return inCategory && inKeyword
-  })
+  return all.value.filter(
+    (item) =>
+      (!category.value || item.category === category.value) &&
+      `${item.title}${item.summary}`.toLowerCase().includes(key),
+  )
 })
 
 watch(

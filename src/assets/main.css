@@ -185,10 +185,6 @@ input {
   background: var(--red-dark);
 }
 
-.spacer {
-  flex: 1;
-}
-
 .link-btn {
   padding: 0;
   border: 0;
@@ -364,15 +360,6 @@ input {
 .home-actions .entry-card:hover {
   border-color: var(--gold);
   background: #fff8e6;
-}
-
-.section {
-  margin-top: 22px;
-  padding: 0 16px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 .home-section {
@@ -986,10 +973,6 @@ input {
     font-size: 13px;
   }
 
-  .spacer {
-    display: none;
-  }
-
   .home-banner {
     margin-bottom: 12px;
   }
@@ -1064,7 +1047,4 @@ input {
     font-size: 21px;
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
 }

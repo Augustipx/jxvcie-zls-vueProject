@@ -10,26 +10,23 @@ const store = useStore()
 const loading = computed(() => store.state.news.loading)
 const all = computed(() => store.getters['news/allNews'] as News[])
 const topNews = computed(() => all.value.filter((item) => item.top).slice(0, 3))
-const headlines = computed(() => all.value.filter((item) => item.category === '要闻').slice(0, 3))
-const study = computed(() => all.value.filter((item) => item.category === '学习').slice(0, 3))
-const grassroots = computed(() =>
-  all.value.filter((item) => item.category === '基层' && !item.showcase).slice(0, 3),
-)
 const showcase = computed(() => all.value.filter((item) => item.showcase))
 const showcaseLoop = computed(() => [...showcase.value, ...showcase.value])
 
-const entries = [
-  { name: '要闻', desc: '学校党建工作重点新闻' },
-  { name: '学习', desc: '理论学习资料与学习体会' },
-  { name: '基层', desc: '各基层党组织活动动态' },
-  { name: '简报', desc: '党建工作简报与经验交流' },
+const categories = [
+  { name: '要闻', title: '工作要闻', desc: '学校党建工作重点新闻' },
+  { name: '学习', title: '学习资料', desc: '理论学习资料与学习体会' },
+  { name: '基层', title: '基层动态', desc: '各基层党组织活动动态' },
+  { name: '简报', title: '工作简报', desc: '党建工作简报与经验交流' },
 ]
 
-const blocks = computed(() => [
-  { title: '工作要闻', to: '/category/要闻', items: headlines.value },
-  { title: '学习资料', to: '/category/学习', items: study.value },
-  { title: '基层动态', to: '/category/基层', items: grassroots.value },
-])
+const blocks = computed(() =>
+  categories.slice(0, 3).map(({ name, title }) => ({
+    title,
+    to: `/category/${name}`,
+    items: all.value.filter((item) => item.category === name && !item.showcase).slice(0, 3),
+  })),
+)
 
 const current = ref(0)
 const hero = computed(() => topNews.value[current.value])
@@ -57,7 +54,7 @@ onUnmounted(() => clearInterval(timer))
         <span>快速进入你需要的内容</span>
       </div>
       <div class="entry-grid">
-        <RouterLink v-for="entry in entries" :key="entry.name" class="entry-card" :to="`/category/${entry.name}`">
+        <RouterLink v-for="entry in categories" :key="entry.name" class="entry-card" :to="`/category/${entry.name}`">
           <strong>{{ entry.name }}</strong>
           <span>{{ entry.desc }}</span>
         </RouterLink>

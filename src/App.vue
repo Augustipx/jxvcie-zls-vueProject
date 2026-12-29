@@ -66,7 +66,6 @@ async function logout() {
   <nav class="gov-nav">
     <div class="container nav-inner">
       <RouterLink v-for="nav in navs" :key="nav.to" :to="nav.to">{{ nav.label }}</RouterLink>
-      <span class="spacer"></span>
     </div>
   </nav>
 
@@ -89,6 +88,6 @@ async function logout() {
         <p>赣ICP备14000244号</p>
       </div>
     </div>
-    <div class="copyright">Copyright © 2011-2026 江西工业工程职业技术学院党委 · Vue3 课程仿写项目</div>
+    <div class="copyright">Copyright © 2011-2026 江西工业工程职业技术学院党委 · zls-Github:Augustipx</div>
   </footer>
 </template>
